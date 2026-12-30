@@ -2,78 +2,183 @@
 #include <stdio.h>
 #include <locale.h>
 
-int main() {
-    setlocale(LC_CTYPE, "ru_RU.UTF-8");
+int razmer(char* p1, char* p2)
+{
+    return p2 - p1;
+}
 
-    printf("=== ЗАДАНИЕ 1 ===\n");
+// Задание 1
+void zad1()
+{
     char* pc;
     int* pi;
     double* pd;
-    printf("char*: %d байт, int*: %d байт, double*: %d байт\n", (int)sizeof(pc), (int)sizeof(pi), (int)sizeof(pd));
+
+    printf("=== ЗАДАНИЕ 1 ===\n");
+    printf("char*: %d байт\n", (int)sizeof(pc));
+    printf("int*: %d байт\n", (int)sizeof(pi));
+    printf("double*: %d байт\n", (int)sizeof(pd));
+}
+
+// Задание 2
+void zad2()
+{
+    float PI = 3.14159;
+    float* p1 = &PI;
+    float* p2 = &PI;
+
+    printf("\n=== ЗАДАНИЕ 2 ===\n");
+    printf("p1: %p, значение: %g\n", (void*)p1, *p1);
+    printf("p2: %p, значение: %g\n", (void*)p2, *p2);
+}
+
+// Задание 3
+void zad3()
+{
+    int a[2] = { 5, 10 };
+    double b[2] = { 5.5, 10.5 };
+    char c[2] = { 'A', 'B' };
+    long double d[2] = { 10.5, 20.5 };
+    unsigned short int e[2] = { 10, 20 };
+    _Bool f[2] = { 1, 0 };
+
+    int* pa = a;
+    double* pb = b;
+    char* pc = c;
+    long double* pd = d;
+    unsigned short int* pe = e;
+    _Bool* pf = f;
 
     printf("\n=== ЗАДАНИЕ 3 ===\n");
-    int x = 5, * pa = &x;
-    printf("int: %p -> ++: %p\n", pa, pa + 1);
 
-    double d = 5.5, * p_d = &d;
-    printf("double: %p -> ++: %p\n", p_d, p_d + 1);
+    printf("int: %p -> ", (void*)pa);
+    pa++;
+    printf("%p\n", (void*)pa);
 
-    char c = 'A', * p_c = &c;
-    printf("char: %p -> ++: %p\n", p_c, p_c + 1);
+    printf("double: %p -> ", (void*)pb);
+    pb++;
+    printf("%p\n", (void*)pb);
 
-    long double ld = 10.5, * p_ld = &ld;
-    printf("long double: %p -> ++: %p\n", p_ld, p_ld + 1);
+    printf("char: %p -> ", (void*)pc);
+    pc++;
+    printf("%p\n", (void*)pc);
 
-    short unsigned int su = 10, * p_su = &su;
-    printf("short unsigned int: %p -> ++: %p\n", p_su, p_su + 1);
+    printf("long double: %p -> ", (void*)pd);
+    pd++;
+    printf("%p\n", (void*)pd);
 
-    _Bool b = 1, * p_b = &b;
-    printf("_Bool: %p -> ++: %p\n", p_b, p_b + 1);
+    printf("short unsigned int: %p -> ", (void*)pe);
+    pe++;
+    printf("%p\n", (void*)pe);
 
-    printf("\n=== ЗАДАНИЕ 4 ===\n");
-    float array[10] = { 1.1f, 2.2f, 3.3f, 4.4f, 5.5f, 6.6f, 7.7f, 8.8f, 9.9f, 10.0f };
-    float* ptr_a;
+    printf("_Bool: %p -> ", (void*)pf);
+    pf++;
+    printf("%p\n", (void*)pf);
+}
 
-    printf("array = %p, &array[0] = %p, &array = %p\n", array, &array[0], &array);
-
-    ptr_a = array;
-    printf("Начало: %p (%.1f)\n", ptr_a, *ptr_a);
-    ptr_a++;
-    printf("ptr_a++: %p (%.1f)\n", ptr_a, *ptr_a);
-    ptr_a = ptr_a + 4;
-    printf("ptr_a + 4: %p (%.1f)\n", ptr_a, *ptr_a);
-    ptr_a = ptr_a - 2;
-    printf("ptr_a - 2: %p (%.1f)\n", ptr_a, *ptr_a);
-
-    printf("\nПрямой проход (шаг 2):\n");
-    for (ptr_a = array; ptr_a < array + 10; ptr_a += 2) {
-        printf("%p -> %.1f\n", ptr_a, *ptr_a);
-    }
-
-    printf("\nОбратный проход:\n");
-    for (ptr_a = &array[9]; ptr_a >= array; ptr_a--) {
-        printf("%p -> %.1f\n", ptr_a, *ptr_a);
-    }
-
-    printf("\n=== ЗАДАНИЕ 5 ===\n");
-    int val_int = 12345;
-    float val_float = 12345.0f;
-    double val_double = 12345.0;
-    unsigned char* p;
+// Задание 4
+void zad4()
+{
+    float a[10] = { 1.1, 2.2, 3.3, 4.4, 5.5,
+                    6.6, 7.7, 8.8, 9.9, 10.0 };
+    float* p;
     int i;
 
-    printf("int (12345):      ");
-    p = (unsigned char*)&val_int;
-    for (i = 0; i < sizeof(val_int); i++) printf("%.2x ", p[i]);
+    printf("\n=== ЗАДАНИЕ 4 ===\n");
 
-    printf("\nfloat (12345.0):  ");
-    p = (unsigned char*)&val_float;
-    for (i = 0; i < sizeof(val_float); i++) printf("%.2x ", p[i]);
+    printf("array = %p\n", (void*)a);
+    printf("&array[0] = %p\n", (void*)&a[0]);
+    printf("&array = %p\n", (void*)&a);
 
-    printf("\ndouble (12345.0): ");
-    p = (unsigned char*)&val_double;
-    for (i = 0; i < sizeof(val_double); i++) printf("%.2x ", p[i]);
+    p = a;
+    printf("Начало: %.1f\n", *p);
+
+    p++;
+    printf("После ++: %.1f\n", *p);
+
+    p += 4;
+    printf("После +4: %.1f\n", *p);
+
+    p -= 2;
+    printf("После -2: %.1f\n", *p);
+
+    printf("\nПрямой проход (шаг 2):\n");
+
+    for (p = a; p < a + 10; p += 2)
+        printf("%p -> %.1f\n", (void*)p, *p);
+
+    printf("\nОбратный проход:\n");
+
+    for (p = a + 9; ; p--)
+    {
+        printf("%p -> %.1f\n", (void*)p, *p);
+
+        if (p == a)
+            break;
+    }
+}
+
+// Общая функция побайтового вывода
+void print_bytes(void* value, int size)
+{
+    unsigned char* p = value;
+    int i;
+
+    for (i = 0; i < size; i++)
+        printf("%02x ", p[i]);
+}
+
+// Задание 5
+void zad5()
+{
+    int a = 12345;
+    float b = 12345.0f;
+    double c = 12345.0;
+
+    printf("\n=== ЗАДАНИЕ 5 ===\n");
+
+    printf("int: ");
+    print_bytes(&a, sizeof(a));
+
+    printf("\nfloat: ");
+    print_bytes(&b, sizeof(b));
+
+    printf("\ndouble: ");
+    print_bytes(&c, sizeof(c));
+
     printf("\n");
+}
+
+// Домашнее задание
+void dz()
+{
+    char a[2];
+    short int b[2];
+    int c[2];
+    long int d[2];
+    float e[2];
+    double f[2];
+
+    printf("\n=== ДОМАШНЕЕ ЗАДАНИЕ ===\n");
+
+    printf("char = %d\n", razmer((char*)&a[0], (char*)&a[1]));
+    printf("short int = %d\n", razmer((char*)&b[0], (char*)&b[1]));
+    printf("int = %d\n", razmer((char*)&c[0], (char*)&c[1]));
+    printf("long int = %d\n", razmer((char*)&d[0], (char*)&d[1]));
+    printf("float = %d\n", razmer((char*)&e[0], (char*)&e[1]));
+    printf("double = %d\n", razmer((char*)&f[0], (char*)&f[1]));
+}
+
+int main()
+{
+    setlocale(LC_CTYPE, "ru_RU.UTF-8");
+
+    zad1();
+    zad2();
+    zad3();
+    zad4();
+    zad5();
+    dz();
 
     return 0;
 }
